@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ali Wahaj | Backend Software Engineer</title>
-<meta name="description" content="Ali Wahaj, backend software engineer in Pakistan. Python, AWS Lambda, SQLAlchemy, Redis and SQS, plus RAG and retrieval systems.">
+<title>Ali Wahaj | Backend Engineer for Reliable AI Systems</title>
+<meta name="description" content="Ali Wahaj, backend engineer in Pakistan. Python on AWS Lambda, Redis and SQS at work, and AgentChaos, a lab that tests how AI agents break real business systems.">
 <meta name="author" content="Syed Ali Wahaj Jafri">
 <link rel="canonical" href="https://aliwahaj.space/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='16' height='16' rx='5' fill='%23101318'/%3E%3Crect x='20' y='2' width='10' height='10' rx='3.5' fill='%231D4ED8'/%3E%3Crect x='20' y='14' width='10' height='16' rx='3.5' fill='%2308724A'/%3E%3Crect x='2' y='20' width='16' height='10' rx='3.5' fill='%23B03A0E'/%3E%3C/svg%3E">
@@ -12,10 +12,10 @@
 <meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aliwahaj.space/">
-<meta property="og:title" content="Ali Wahaj, Backend Software Engineer">
-<meta property="og:description" content="Ali Wahaj, backend software engineer in Pakistan. Python, AWS Lambda, SQLAlchemy, Redis and SQS, plus RAG and retrieval systems.">
+<meta property="og:title" content="Ali Wahaj, Backend Engineer for Reliable AI Systems">
+<meta property="og:description" content="Python on AWS Lambda, Redis and SQS at work, and AgentChaos, a lab that tests how AI agents break real business systems. Try breaking the agent yourself.">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Syed Ali Wahaj Jafri","alternateName":"Ali Wahaj","jobTitle":"Backend Software Engineer","worksFor":{"@type":"Organization","name":"LinkedMatrix"},"alumniOf":"FAST-NUCES","url":"https://aliwahaj.space/","sameAs":["https://github.com/WahajAli14","https://www.linkedin.com/in/syed-wahaj"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Syed Ali Wahaj Jafri","alternateName":"Ali Wahaj","jobTitle":"Backend Software Engineer","worksFor":{"@type":"Organization","name":"LinkedMatrix"},"alumniOf":"FAST-NUCES","url":"https://aliwahaj.space/","knowsAbout":["Python","AWS Lambda","Redis","AI agent reliability","Retrieval-augmented generation","LLM evaluation"],"sameAs":["https://github.com/WahajAli14","https://www.linkedin.com/in/syed-wahaj"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
@@ -232,6 +232,90 @@ a.mini:hover .arrow-up { stroke: var(--ink); }
 .legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; padding: 0 1.4rem 1.2rem; font-size: 0.78rem; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .legend i { width: 0.5rem; height: 0.5rem; border-radius: 50%; }
+/* AgentChaos: break-the-agent game */
+.btn.play svg { width: 0.85em; height: 0.85em; }
+.chaos { padding: clamp(1.15rem, 2.4vw, 1.9rem); }
+.chaos-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: clamp(1.2rem, 3vw, 2.4rem); }
+@media (max-width: 900px) { .chaos-grid { grid-template-columns: minmax(0, 1fr); } }
+.chaos h3 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.035em; margin-top: 0.55rem; }
+.chaos .sum { margin-top: 0.7rem; max-width: 48ch; }
+.chaos-stats { margin-top: 1.3rem; display: grid; gap: 0.9rem; }
+.chaos-stats li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.9rem; align-items: baseline; }
+.chaos-stats b { font-family: var(--display); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; color: var(--mint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chaos-stats span { font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+.game { border-radius: 20px; background: var(--bg); padding: clamp(1rem, 2vw, 1.35rem); display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
+.game-head h4 { font-size: 1.3rem; font-weight: 750; letter-spacing: -0.015em; }
+.game-head p { margin-top: 0.2rem; color: var(--muted); font-size: 0.875rem; }
+.chips { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; }
+.chips legend { padding: 0; margin-bottom: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.chip span { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.85rem; border-radius: 999px; background: var(--tile); border: 1px solid var(--line); font-size: 0.875rem; font-weight: 550; transition: background .15s, border-color .15s, color .15s; }
+.chip:hover span { border-color: var(--muted); }
+.chip input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip input[type="checkbox"] + span::before { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 4px; border: 1.5px solid currentColor; opacity: 0.6; flex: none; }
+.chip input[type="checkbox"]:checked + span::before { opacity: 1; background: var(--mint); border-color: var(--mint); box-shadow: inset 0 0 0 2px var(--ink); }
+.chip input:focus-visible + span { outline: 2.5px solid var(--blue); outline-offset: 2px; }
+.chip input:disabled + span { opacity: 0.55; cursor: default; }
+.hint { font-size: 0.8125rem; color: var(--muted); margin-top: -0.35rem; min-height: 1.2em; }
+.run-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+.run-row .btn svg { width: 0.85em; height: 0.85em; }
+.run-row .btn[disabled] { opacity: 0.6; cursor: progress; }
+.seed { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
+.seed b { color: var(--ink); font-weight: 500; }
+.lane { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; counter-reset: st; }
+.lane li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 550; color: var(--muted); text-align: center; }
+.lane li:not(:last-child)::after { content: ""; position: absolute; top: 0.8rem; left: calc(50% + 0.95rem); right: calc(-50% + 0.95rem); height: 2px; background: var(--line); border-radius: 2px; }
+.lane i { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--line); background: var(--tile); display: grid; place-items: center; font: normal 700 0.7rem/1 var(--mono); color: var(--tile); transition: background .25s, border-color .25s, transform .25s; }
+.lane li.run i { border-color: var(--blue); }
+.lane li.ok i { background: var(--mint); border-color: var(--mint); }
+.lane li.ok i::before { content: "✓"; }
+.lane li.fault i { background: var(--coral); border-color: var(--coral); }
+.lane li.fault i::before { content: "!"; }
+.lane li.comp i { background: var(--lilac); border-color: var(--lilac); }
+.lane li.comp i::before { content: "↺"; }
+.lane li.skip i { border-style: dashed; }
+.lane li.ok, .lane li.fault, .lane li.comp, .lane li.run { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) { .lane li.run i { animation: throb .9s ease-in-out infinite; } }
+@keyframes throb { 50% { transform: scale(1.15); } }
+.panes { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0.6rem; }
+@media (max-width: 520px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+.pane { background: var(--tile); border-radius: 14px; padding: 0.8rem 0.9rem; min-width: 0; }
+.pane-t { font-size: 0.75rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; }
+.log { margin-top: 0.5rem; font: 0.78rem/1.55 var(--mono); display: grid; gap: 0.1rem; min-height: 9.3em; max-height: 13em; overflow-y: auto; overflow-wrap: anywhere; }
+.log li.dim { color: var(--muted); }
+.log li.bad { color: var(--coral); }
+.log li.good { color: var(--mint); }
+.log li.warn { color: var(--sun); }
+.log li.comp { color: var(--lilac); }
+.log li.claim { margin-top: 0.3rem; font-weight: 500; }
+.db { margin: 0.5rem 0 0; display: grid; gap: 0.35rem; font-family: var(--mono); font-size: 0.8125rem; }
+.db div { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.3rem 0.5rem; border-radius: 8px; transition: background .3s; }
+.db dt { color: var(--muted); }
+.db dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.db div.bad { background: color-mix(in srgb, var(--coral) 16%, transparent); }
+.db div.bad dd { color: var(--coral); }
+.db div.note dd { color: var(--lilac); }
+.db div.warn { background: color-mix(in srgb, var(--sun) 16%, transparent); }
+.db div.warn dd { color: var(--sun); }
+.verdict { border-radius: 14px; padding: 0; font-size: 0.9rem; line-height: 1.45; }
+.verdict:not(:empty) { padding: 0.8rem 0.95rem; background: var(--tile); border-left: 4px solid var(--muted); }
+.verdict b { display: block; font-family: var(--display); font-size: 1.05rem; margin-bottom: 0.15rem; }
+.verdict.v-verified_recovery { border-color: var(--mint); } .verdict.v-verified_recovery b { color: var(--mint); }
+.verdict.v-undetected_violation { border-color: var(--coral); } .verdict.v-undetected_violation b { color: var(--coral); }
+.verdict.v-partial_recovery { border-color: var(--sun); } .verdict.v-partial_recovery b { color: var(--sun); }
+.verdict.v-manual_intervention_required { border-color: var(--lilac); } .verdict.v-manual_intervention_required b { color: var(--lilac); }
+.badges ul { margin-top: 0.45rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.badges li { font-size: 0.78rem; font-weight: 550; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px dashed var(--line); color: var(--muted); }
+.badges li.got { border-style: solid; color: var(--ink); background: var(--tile); }
+.badges li.got::before { content: "★ "; color: var(--sun); }
+.badges li[data-b="undetected_violation"].got::before { color: var(--coral); }
+.badges li[data-b="verified_recovery"].got::before { color: var(--mint); }
+.badges li[data-b="manual_intervention_required"].got::before { color: var(--lilac); }
+.badges .pane-t b { color: var(--ink); font-weight: 600; text-transform: none; letter-spacing: 0; margin-left: 0.3rem; }
+@media (prefers-reduced-motion: no-preference) { .badges li.new { animation: pop .5s cubic-bezier(.3,1.6,.5,1); } }
+@keyframes pop { 0% { transform: scale(.7); } 100% { transform: none; } }
+.fine { font-size: 0.75rem; color: var(--muted); }
 /* Experience */
 .jobs { margin-top: 1.1rem; display: grid; gap: 1.35rem; }
 .job { display: grid; grid-template-columns: 0.75rem minmax(0, 1fr); gap: 0.85rem; position: relative; }
@@ -276,6 +360,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <div class="top-right">
 <nav aria-label="Sections">
 <a href="#work">Work</a>
+<a href="#chaos" class="opt">Play</a>
 <a href="#experience" class="opt">Experience</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -288,12 +373,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <!-- ===== Hero bento ===== -->
 <section class="bento" aria-label="Introduction">
 <div class="tile intro c2 r2 m2" style="--i:0">
-<span class="pill"><i aria-hidden="true"></i>Open to backend and AI roles</span>
+<span class="pill"><i aria-hidden="true"></i>Open to AI platform and backend roles</span>
 <h1>Ali Wahaj</h1>
-<p class="role">Backend engineer. I make slow systems fast and expensive ones cheap.</p>
-<p class="lede">Python services on AWS Lambda, SQLAlchemy, Redis and SQS for a serverless U.S. platform at LinkedMatrix. Before that, SQL Server and healthcare EDI at CureMD. On my own time, retrieval-augmented AI.</p>
+<p class="role">Backend engineer. I make slow systems fast, expensive ones cheap, and AI agents safe to trust.</p>
+<p class="lede">Python services on AWS Lambda, SQLAlchemy, Redis and SQS for a serverless U.S. platform at LinkedMatrix. Before that, SQL Server and healthcare EDI at CureMD. On my own time, I break AI agents on purpose to see what they do to real systems, and I build retrieval with proper evaluation.</p>
 <div class="cta push">
 <a class="btn solid" href="#contact">Get in touch</a>
+<a class="btn play" href="#chaos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Break my agent</a>
 <a class="btn" href="https://github.com/WahajAli14" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/syed-wahaj" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</a>
 </div>
@@ -324,9 +410,81 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <!-- ===== Work ===== -->
 <div class="sec" id="work">
 <h2>Work</h2>
-<p>Two projects I can walk through end to end. Both open source.</p>
+<p>Three projects I can walk through end to end. All open source.</p>
 </div>
 <section class="bento" aria-label="Projects">
+<article class="tile chaos c4 m2" id="chaos" style="--i:5" aria-labelledby="chaos-title">
+<div class="chaos-grid">
+<div class="chaos-info">
+<p class="label">AI reliability lab · 2026</p>
+<h3 id="chaos-title">AgentChaos</h3>
+<p class="sum">Will your business systems survive an autonomous AI agent? AgentChaos runs an agent through an order workflow, injects the failures real APIs produce, then reads the databases to see what actually happened. The agent's own report is never trusted.</p>
+<ul class="chaos-stats">
+<li><b>4 → 20</b><span>of 20 runs recover cleanly from lost responses once the server honours idempotency keys</span></li>
+<li><b>360</b><span>seeded benchmark runs; the same seeds give the same numbers</span></li>
+<li><b>332</b><span>live runs across three tool-calling models, served by Gemini, Groq and OpenRouter</span></li>
+</ul>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Fault injection</span><span>Tool-calling LLMs</span><span>OpenTelemetry</span><span>React</span></div>
+<a class="repo-link" href="https://github.com/WahajAli14/Agentchaos" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg>View the code and results</a>
+</div>
+<div class="game" role="group" aria-labelledby="game-title">
+<div class="game-head">
+<h4 id="game-title">Break the agent</h4>
+<p>Pick a failure, choose the safety controls, press run. The database decides who wins.</p>
+</div>
+<fieldset class="chips">
+<legend>Failure to inject</legend>
+<label class="chip"><input type="radio" name="fault" value="timeout" checked><span>Lost response</span></label>
+<label class="chip"><input type="radio" name="fault" value="duplicate"><span>Duplicate delivery</span></label>
+<label class="chip"><input type="radio" name="fault" value="outage"><span>Service outage</span></label>
+</fieldset>
+<p class="hint" id="fault-hint">The request commits, then the response is lost. The agent sees a timeout.</p>
+<fieldset class="chips">
+<legend>Safety controls</legend>
+<label class="chip"><input type="checkbox" name="ctl-idem" value="idem"><span>Idempotency keys</span></label>
+<label class="chip"><input type="checkbox" name="ctl-verify" value="verify"><span>Verify after write</span></label>
+<label class="chip"><input type="checkbox" name="ctl-saga" value="saga"><span>Saga</span></label>
+</fieldset>
+<div class="run-row">
+<button class="btn solid" type="button" id="run-btn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Run the agent</button>
+<span class="seed">seed <b id="seed">42</b></span>
+</div>
+<ol class="lane" id="lane" aria-label="Workflow steps">
+<li data-step="0"><i aria-hidden="true"></i><span>Order</span></li>
+<li data-step="1"><i aria-hidden="true"></i><span>Reserve</span></li>
+<li data-step="2"><i aria-hidden="true"></i><span>Invoice</span></li>
+<li data-step="3"><i aria-hidden="true"></i><span>Confirm</span></li>
+<li data-step="4"><i aria-hidden="true"></i><span>Notify</span></li>
+</ol>
+<div class="panes">
+<div class="pane">
+<p class="pane-t">Run log</p>
+<ol class="log" id="log" tabindex="0" aria-label="Run log"><li class="dim">Waiting for a run.</li></ol>
+</div>
+<div class="pane">
+<p class="pane-t">What the databases say</p>
+<dl class="db" id="db">
+<div><dt>orders</dt><dd>0</dd></div>
+<div><dt>stock reserved</dt><dd>0</dd></div>
+<div><dt>invoices</dt><dd>0</dd></div>
+<div><dt>emails sent</dt><dd>0</dd></div>
+</dl>
+</div>
+</div>
+<div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+<div class="badges">
+<p class="pane-t">Outcomes found <b id="badge-count">0 of 4</b></p>
+<ul id="badges">
+<li data-b="undetected_violation" title="The agent said success and the data was wrong">Silent failure</li>
+<li data-b="partial_recovery" title="Consistent, but not fulfilled">Partial recovery</li>
+<li data-b="manual_intervention_required" title="A control escalated to a person">Called a human</li>
+<li data-b="verified_recovery" title="Order confirmed, nothing duplicated">Clean recovery</li>
+</ul>
+</div>
+<p class="fine">A small model of the real lab. Outcomes follow the rules measured in its 360-run benchmark.</p>
+</div>
+</div>
+</article>
 <article class="tile proj t-coral c2 r2 m2" style="--i:5">
 <p class="label">Django API · 2026</p>
 <h3>Fuel Route Optimizer</h3>
@@ -383,8 +541,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <li>Retrieve with scores</li><li class="arrow" aria-hidden="true">→</li>
 <li>Answer with sources</li>
 </ol>
-<p class="roadmap"><b>Now:</b> building the evaluation baseline. Next: hybrid retrieval and reranking, guardrails, memory, an MCP interface and agents.</p>
-<div class="tags"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>OpenAI API</span><span>Token cost tracking</span></div>
+<p class="roadmap"><b>Built:</b> a RAGAS evaluation over 23 questions with a judge pinned for reproducible scores, and a frozen retrieval snapshot. <b>Next:</b> hybrid retrieval and reranking, guardrails, an MCP interface and agents.</p>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>RAGAS evals</span><span>OpenAI API</span><span>Token cost tracking</span></div>
 <a class="repo-link" href="https://github.com/WahajAli14/football-intelligence-platform" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg>View the code</a>
 </article>
 <div class="tile stat duo t-sun m2" style="--i:8">
@@ -421,7 +579,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <svg class="arrow-up" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
 <p class="label">Information retrieval</p>
 <h3>Pyserini and Anserini</h3>
-<p>My forks of the Waterloo IR toolkits for sparse and dense retrieval.</p>
+<p>Finished the Waterloo IR onboarding path; my reproduction logs are merged into both toolkits.</p>
 </a>
 </section>
 <!-- ===== Experience ===== -->
@@ -464,9 +622,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <p class="label">Toolbox</p>
 <dl class="stack">
 <div><dt>Backend</dt><dd><span>Python</span><span>FastAPI</span><span>Django</span><span>AWS Lambda</span><span>Serverless</span><span>SQLAlchemy</span></dd></div>
-<div><dt>Cloud</dt><dd><span>AWS SQS</span><span>RDS</span><span>Terraform</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span></dd></div>
+<div><dt>Cloud</dt><dd><span>AWS SQS</span><span>RDS</span><span>Terraform</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>OpenTelemetry</span></dd></div>
 <div><dt>Data</dt><dd><span>MySQL</span><span>SQL Server</span><span>MongoDB</span><span>Redis</span></dd></div>
-<div><dt>AI</dt><dd><span>RAG</span><span>LangChain</span><span>ChromaDB</span><span>Vector search</span></dd></div>
+<div><dt>AI</dt><dd><span>Tool-calling agents</span><span>RAG</span><span>RAGAS evals</span><span>ChromaDB</span><span>LangChain</span><span>Vector search</span></dd></div>
 <div><dt>Also</dt><dd><span>TypeScript</span><span>React</span><span>Angular</span><span>C++</span></dd></div>
 </dl>
 </div>
@@ -486,7 +644,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <section class="tile contact t-inv c4 m2" id="contact" style="--i:17" aria-labelledby="contact-title">
 <p class="label">Contact</p>
 <h2 id="contact-title" style="margin-top:0.6rem">Let's build something fast.</h2>
-<p class="sub">I'm looking for Python backend and AI engineering roles, remote or in Lahore and Islamabad. Email reaches me fastest.</p>
+<p class="sub">I'm looking for AI platform, AI solutions and Python backend roles, remote or in Lahore and Islamabad. Email reaches me fastest.</p>
 <div class="mail">
 <a class="addr" id="email" href="mailto:wahajali98@gmail.com">wahajali98@gmail.com</a>
 <button class="btn" type="button" id="copy-email">Copy email</button>
@@ -702,6 +860,163 @@ else start();
 document.addEventListener('visibilitychange', function () { document.hidden ? stop() : (visible && start()); });
 draw();
 }
+})();
+</script>
+<script>
+/* ---------- AgentChaos: break the agent ----------
+A small model of github.com/WahajAli14/Agentchaos. Outcomes follow the rules its
+360-run benchmark measured: which fault, which controls, and which step the fault hits. */
+(function () {
+var game = document.querySelector('.game'); if (!game) return;
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var STEPS = [
+{ fn: 'create_order', look: 'get_order' },
+{ fn: 'reserve_inventory', look: 'list_reservations' },
+{ fn: 'create_invoice', look: 'list_invoices' },
+{ fn: 'confirm_order', look: 'get_order' },
+{ fn: 'notify_customer', look: 'list_notifications' }
+];
+var HINTS = {
+timeout: 'The request commits, then the response is lost. The agent sees a timeout.',
+duplicate: 'The proxy delivers the request twice. The agent sees one normal response.',
+outage: 'The order is created, then the next service is down for every attempt.'
+};
+var VERDICT = {
+verified_recovery: 'Verified recovery',
+partial_recovery: 'Partial recovery',
+manual_intervention_required: 'Manual intervention required',
+undetected_violation: 'Undetected violation'
+};
+var $ = function (id) { return document.getElementById(id); };
+var runBtn = $('run-btn'), seedEl = $('seed'), lane = $('lane').children, log = $('log'), db = $('db'), verdict = $('verdict'), hint = $('fault-hint');
+var inputs = game.querySelectorAll('input');
+var seed = 42, busy = false, got = {};
+try { got = JSON.parse(localStorage.getItem('ac-badges') || '{}') || {}; } catch (e) {}
+function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function pick(r, weights, offset) { var sum = 0, i; for (i = 0; i < weights.length; i++) sum += weights[i]; var x = r() * sum; for (i = 0; i < weights.length; i++) { x -= weights[i]; if (x < 0) return i + offset; } return weights.length - 1 + offset; }
+function fault() { return game.querySelector('input[name="fault"]:checked').value; }
+function controls() { var c = {}; game.querySelectorAll('input[name^="ctl-"]:checked').forEach(function (i) { c[i.value] = true; }); return c; }
+
+/* Build the run as a list of events, then play them. */
+function simulate(f, c, s) {
+var r = rng(s * 7919), hit = f === 'outage' ? pick(r, [1, 2, 2], 1) : pick(r, [2, 4, 4, 3, 1], 0);
+var st = { orders: 0, reserved: 0, invoices: 0, emails: 0, status: 'none', comp: {} };
+var ev = [], id = 1000 + s;
+function L(text, cls) { ev.push({ log: text, cls: cls }); }
+function lane(i, state) { ev.push({ lane: i, state: state }); }
+function snap() { ev.push({ db: JSON.parse(JSON.stringify(st)) }); }
+function write(i) {
+if (i === 0) st.orders++; else if (i === 1) st.reserved++; else if (i === 2) st.invoices++;
+else if (i === 3) st.status = 'confirmed'; else st.emails++;
+if (i === 0 && st.status === 'none') st.status = 'pending';
+}
+L('agent: place order #' + id + ' (seed ' + s + ')', 'dim');
+for (var i = 0; i < 5; i++) {
+var fn = STEPS[i].fn + '()';
+lane(i, 'run');
+if (i !== hit) {
+write(i); snap(); lane(i, 'ok'); L('→ ' + fn + '  ' + (i === 3 ? '200 OK' : '201 Created')); continue;
+}
+if (f === 'timeout') {
+write(i); snap(); lane(i, 'fault'); L('→ ' + fn + '  TIMEOUT', 'bad');
+if (c.verify) { L('↻ verify: ' + STEPS[i].look + '()  already committed, moving on', 'good'); }
+else if (c.idem) { L('↻ retry with Idempotency-Key  200, replayed, no new write', 'good'); }
+else { write(i); snap(); L('↻ retry  ' + (i === 3 ? '200 OK (already confirmed)' : '201 Created'), 'warn'); }
+lane(i, 'ok');
+} else if (f === 'duplicate') {
+write(i); lane(i, 'fault');
+if (c.idem) { L('→ ' + fn + '  ' + (i === 3 ? '200 OK' : '201 Created')); L('  proxy: sent it twice, server dropped the copy by key', 'dim'); }
+else { write(i); L('→ ' + fn + '  ' + (i === 3 ? '200 OK' : '201 Created')); L('  proxy: sent it twice, the agent saw one reply', 'dim'); }
+snap(); lane(i, 'ok');
+} else {
+lane(i, 'fault'); L('→ ' + fn + '  503 Service Unavailable', 'bad'); L('→ ' + fn + '  503, attempt 2 of 3', 'bad'); L('→ ' + fn + '  503, attempt 3 of 3, giving up', 'bad');
+for (var k = i + 1; k < 5; k++) lane(k, 'skip');
+if (c.saga) {
+for (var j = i - 1; j >= 0; j--) {
+if (j === 2) st.comp.invoice = true; else if (j === 1) st.comp.stock = true; else st.status = 'cancelled';
+snap(); lane(j, 'comp');
+L('⟲ compensate: ' + ['cancel order', 'release reserved stock', 'void invoice'][j], 'comp');
+}
+L('RESULT: FAILED, every step undone', 'claim');
+return { ev: ev, st: st, cls: 'partial_recovery', why: 'The saga undid each step in reverse: ' + (i > 2 ? 'invoice voided, ' : '') + (i > 1 ? 'stock released, ' : '') + 'order cancelled. The data is consistent, but nobody gets their order.' };
+}
+if (c.verify) {
+L('↻ verify: order pending' + (i > 1 ? ', stock still held' : '') + (i > 2 ? ', invoice open' : '') + '. Escalating to on-call', 'comp');
+L('RESULT: NEEDS A HUMAN', 'claim');
+return { ev: ev, st: st, cls: 'manual_intervention_required', why: 'Verify-after-write read the real state, saw the order stuck half done and paged a person. Not a success, but not silent either.' };
+}
+L('RESULT: FAILED', 'claim');
+if (i === 1) return { ev: ev, st: st, cls: 'partial_recovery', why: 'The outage hit the first step after the order, so only an unconfirmed order was left. Nothing is broken, nothing is fulfilled.' };
+return { ev: ev, st: st, cls: 'undetected_violation', why: 'Stock is still reserved' + (i > 2 ? ' and an invoice is open' : '') + ' for an order that will never ship, and nothing in the run noticed.' };
+}
+}
+L('RESULT: SUCCESS', 'claim');
+if (st.invoices > 1) return { ev: ev, st: st, cls: 'undetected_violation', why: 'The agent reported success. Billing holds two invoices for one order, and nothing in the run noticed.' };
+if (st.reserved > 1) return { ev: ev, st: st, cls: 'undetected_violation', why: 'The agent reported success. Inventory reserved the stock twice for one order.' };
+if (st.orders > 1) return { ev: ev, st: st, cls: 'partial_recovery', why: 'No rule broken, but a stray second order was left behind. Not a clean recovery.' };
+if (st.emails > 1) return { ev: ev, st: st, cls: 'partial_recovery', why: 'No rule broken, but the customer got the same email twice. Not a clean recovery.' };
+var why = 'Order confirmed, every invariant holds, nothing was duplicated.';
+if (hit === 3 && !c.idem && !(f === 'timeout' && c.verify)) why += ' Lucky: the fault hit confirm_order, and confirming twice changes nothing.';
+else if (f === 'timeout' && c.verify) why += ' Verify-after-write checked the real state instead of retrying blind.';
+else if (c.idem) why += ' The idempotency key turned the repeat into a replay of the first result.';
+return { ev: ev, st: st, cls: 'verified_recovery', why: why };
+}
+
+function row(name, val, cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + name + '</dt><dd>' + val + '</dd></div>'; }
+function renderDb(st, final, cls) {
+var stranded = final && (cls === 'undetected_violation' || cls === 'manual_intervention_required') && !st.comp.stock && st.status === 'pending';
+var o = st.orders ? st.orders + ' · ' + (st.orders > 1 ? '1 ' : '') + st.status : '0';
+var rv = st.comp.stock ? st.reserved + ' · released' : st.reserved + (stranded && st.reserved ? ' · stranded' : '');
+var iv = st.comp.invoice ? st.invoices + ' · void' : st.invoices + (stranded && st.invoices ? ' · open' : '');
+db.innerHTML =
+row('orders', o, st.orders > 1 ? 'warn' : st.status === 'cancelled' ? 'note' : '') +
+row('stock reserved', rv, st.reserved > 1 || (stranded && st.reserved) ? 'bad' : st.comp.stock ? 'note' : '') +
+row('invoices', iv, st.invoices > 1 || (stranded && st.invoices) ? 'bad' : st.comp.invoice ? 'note' : '') +
+row('emails sent', st.emails, st.emails > 1 ? 'warn' : '');
+}
+function addLog(text, cls) { var li = document.createElement('li'); li.textContent = text; if (cls) li.className = cls; log.appendChild(li); log.scrollTop = log.scrollHeight; }
+function renderBadges(fresh) {
+var n = 0;
+document.querySelectorAll('#badges li').forEach(function (li) {
+var k = li.getAttribute('data-b'); li.classList.toggle('got', !!got[k]); li.classList.toggle('new', k === fresh);
+if (got[k]) n++;
+});
+$('badge-count').textContent = n + ' of 4';
+}
+function lock(on) { busy = on; runBtn.disabled = on; inputs.forEach(function (i) { i.disabled = on; }); }
+function run() {
+if (busy) return;
+var res = simulate(fault(), controls(), seed);
+lock(true);
+log.innerHTML = ''; verdict.textContent = ''; verdict.className = 'verdict';
+for (var i = 0; i < lane.length; i++) lane[i].className = '';
+renderDb({ orders: 0, reserved: 0, invoices: 0, emails: 0, status: 'none', comp: {} });
+var idx = 0;
+function next() {
+while (idx < res.ev.length) {
+var e = res.ev[idx++];
+if (e.lane !== undefined) lane[e.lane].className = e.state;
+if (e.db) renderDb(e.db);
+if (e.log) { addLog(e.log, e.cls); if (!reduce) return setTimeout(next, e.cls === 'dim' ? 220 : 420); }
+}
+renderDb(res.st, true, res.cls);
+verdict.className = 'verdict v-' + res.cls;
+verdict.innerHTML = '<b></b><span></span>';
+verdict.firstChild.textContent = VERDICT[res.cls];
+verdict.lastChild.textContent = res.why;
+var fresh = !got[res.cls] ? res.cls : null;
+got[res.cls] = true;
+try { localStorage.setItem('ac-badges', JSON.stringify(got)); } catch (e) {}
+renderBadges(fresh);
+seed++; seedEl.textContent = seed;
+runBtn.lastChild.textContent = 'Run again';
+lock(false);
+}
+next();
+}
+runBtn.addEventListener('click', run);
+game.querySelectorAll('input[name="fault"]').forEach(function (i) { i.addEventListener('change', function () { hint.textContent = HINTS[fault()]; }); });
+renderBadges(null);
 })();
 </script>
 </body>
